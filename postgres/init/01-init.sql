@@ -38,7 +38,9 @@ CREATE TABLE public.transaction (
     device_id character varying,
     is_fraud boolean,
     fraud_type character varying(24),
-    service_name character varying(24)
+    service_name character varying(24),
+    msisdn character varying(50),
+    email character varying(100)
 );
 
 
@@ -48,7 +50,7 @@ ALTER TABLE public.transaction OWNER TO postgres;
 -- Data for Name: transaction; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.transaction (id, customer_id, amount, "timestamp", location_name, ip_address, currency, device_id, is_fraud, fraud_type, service_name) FROM stdin;
+COPY public.transaction (id, customer_id, amount, "timestamp", location_name, ip_address, currency, device_id, is_fraud, fraud_type, service_name, msisdn,email ) FROM stdin;
 \.
 
 
@@ -65,4 +67,3 @@ ALTER TABLE ONLY public.transaction
 --
 
 \unrestrict hTC6VtNws9OJFrx1AMac3hNiHFYO6rFKX3ZaRjoi9uiggJZ4JS8U87spUatWMid
-

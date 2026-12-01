@@ -73,10 +73,10 @@ class SaveTransactionConsumer(Consumer):
     def _save_transaction(self, conn, transaction: Transaction):
         add_loc_query = """
                             INSERT INTO {}
-                            (id,customer_id,amount,timestamp, location_name, ip_address, service_name, currency, device_id)
+                            (id,customer_id,amount,timestamp, location_name, ip_address, service_name, currency, device_id, email, msisdn)
                             VALUES
                             (
-                            %s,%s,%s,%s,%s,%s,%s,%s,%s
+                            %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s
                             )
                         """
         query = sql.SQL(add_loc_query).format(sql.Identifier("transaction"))
@@ -102,6 +102,8 @@ class SaveTransactionConsumer(Consumer):
                 service_name,
                 transaction.currency,
                 transaction.device_id,
+                transaction.customer.email,
+                transaction.customer.msisdn,
             ),
         )
         self._process_and_record_fraud(transaction=transaction, conn=conn)
