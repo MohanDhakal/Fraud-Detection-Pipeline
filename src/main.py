@@ -87,9 +87,8 @@ if __name__ == "__main__":
     message = """What do you want to run ?
     --------------------------------------
         1. Producer for topic transactions(Enter 1)
-        2. Fraud Detection Consumer for topic transactions(Enter 2)
-        3. Save Transaction Consumer for topic transactions(Enter 3)
-        4. Cdc Consumer For Topic cdc-transaction-consumer (Enter 4)
+        2. Save Transaction Consumer for topic transactions(Enter 3)
+        3. Cdc Consumer For Topic cdc-transaction-consumer (Enter 4)
         """
     try:
         option = int(input(message))

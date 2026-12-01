@@ -119,7 +119,7 @@ The project uses `src/main.py` to start the producer and consumers.
 Run the following command in **three separate terminals**:
 
 ```bash
-docker exec -it python_container_name python3 src/main.py
+docker exec -it fraud_detection-app python3 src/main.py
 ```
 
 Select the following options:
