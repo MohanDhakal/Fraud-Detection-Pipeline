@@ -6,6 +6,9 @@ from schemas.customer import Customer
 from schemas.transaction import Transaction
 from faker import Faker
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+nepal_tz = ZoneInfo("Asia/Kathmandu")
 
 fake = Faker()
 fake.add_provider(NepalDataProvider)
@@ -19,10 +22,7 @@ class TransactionBuilder:
     ) -> Transaction | None:
         transaction_id = fake.uuid4()
         # transactions should be from start_date to the current local datetime
-        transaction_datetime = fake.date_time_between(
-            start_date=datetime(2021, 7, 12, 0, 0, 0),
-            end_date=datetime.now(),
-        )
+        transaction_datetime = datetime.now(nepal_tz)
         currency = "NPR"
         # select a random customer making a transaction
         customer = random.choice(customers_pool)

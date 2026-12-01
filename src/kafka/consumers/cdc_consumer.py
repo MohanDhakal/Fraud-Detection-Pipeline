@@ -103,11 +103,11 @@ class CdcConsumer(Consumer):
                             f'Transaction {transaction["id"]} and Fraud Type {transaction['service_name']}'
                         ),
                     # sending whole payload to the cloud
-                self.upload_to_cloud(
-                    record=transaction_without_read,
-                    s3_client=s3_client,
-                    aws_service=aws_cloud,
-                )
+                    self.upload_to_cloud(
+                        record=transaction_without_read,
+                        s3_client=s3_client,
+                        aws_service=aws_cloud,
+                    )
         except CloudUploadException as e:
             print(f"\nCloud Upload Failed with ... :{e.message}")
         except KeyboardInterrupt:
@@ -122,7 +122,7 @@ class CdcConsumer(Consumer):
         s3_client,
     ):
         response = aws_service.upload_to_s3(
-            table_name="cdc_transactions",
+            psp_name="esewa",
             client=s3_client,
             data=record,
         )

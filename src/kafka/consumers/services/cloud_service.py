@@ -31,13 +31,14 @@ class CloudService:
     def upload_to_s3(
         self,
         data: dict,
-        table_name: str,
+        psp_name: str,
         client,
     ) -> dict[str, Any]:
         timestamp = datetime.now(timezone.utc)
         object_key = (
-            f"transactions/{table_name}/"
-            f"{timestamp.strftime('%Y/%m/%d/%H')}/"
+            f"transactions/"
+            f"psp={psp_name}/"
+            f"year_month={timestamp.strftime('%Y-%m')}/"
             f"{uuid4().hex}.json"
         )
         json_data = json.dumps(data, default=str)

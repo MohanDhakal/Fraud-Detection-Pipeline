@@ -96,15 +96,13 @@ if __name__ == "__main__":
     except ValueError:
         print("Invalid option. Please enter a number.")
         exit(1)
-    if option not in range(1, 5):
+    if option not in range(1, 4):
         print("Undefined Run Code, Exiting...")
         exit(1)
     match option:
         case 1:
             run_producer()
         case 2:
-            run_fraud_consumer()
-        case 3:
             run_transaction_save_consumer()
-        case 4:
+        case 3:
             run_cdc_consumer()
